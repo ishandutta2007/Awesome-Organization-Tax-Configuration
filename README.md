@@ -46,7 +46,7 @@ The **global accounting software market** is estimated at **~$20-25B** (2024) an
 
 ## Open-Source GitHub Projects
 
-| Project | ⭐ Stars | Description | License | Best For |
+| Project | ⭐ GitHub_Stars | Description | License | Best For |
 |---------|--------:|-------------|---------|----------|
 | [beancount/beancount](https://github.com/beancount/beancount) | [![Stars](https://img.shields.io/github/stars/beancount/beancount?style=social)](https://github.com/beancount/beancount/stargazers) | **6,318** ⭐ — Double-entry accounting from text files; plain-text ledger, powerful querying, web UI (fava), multi-currency, tax lot tracking | GPL-3.0 | Power users wanting plain-text, version-controlled accounting with full tax-lot support 📊 |
 | [rotki/rotki](https://github.com/rotki/rotki) | [![Stars](https://img.shields.io/github/stars/rotki/rotki?style=social)](https://github.com/rotki/rotki/stargazers) | **4,112** ⭐ — Portfolio tracking, analytics, accounting & management; privacy-first, local-first, crypto + traditional assets, tax reporting | AGPL-3.0 | Crypto + trad-fi portfolio managers needing unified accounting & tax reports 🔐 |
@@ -58,7 +58,7 @@ The **global accounting software market** is estimated at **~$20-25B** (2024) an
 | [PolicyEngine/policyengine-us](https://github.com/PolicyEngine/policyengine-us) | [![Stars](https://img.shields.io/github/stars/PolicyEngine/policyengine-us?style=social)](https://github.com/PolicyEngine/policyengine-us/stargazers) | **187** ⭐ — US tax-benefit system rules engine & microsimulation; federal + state tax, transfers, parametric reforms | MIT | Researchers/policy analysts simulating US tax/benefit impacts 📐 |
 | [devag7/jantahr](https://github.com/devag7/jantahr) | [![Stars](https://img.shields.io/github/stars/devag7/jantahr?style=social)](https://github.com/devag7/jantahr/stargazers) | **1** ⭐ — HR & payroll for India (AGPL-3.0); professional tax slabs (11 states), TDS (old/new regimes), ESI, compliance calendar, filing artifacts | AGPL-3.0 | Indian SMBs (~10–200) wanting statutory tax config with filing-ready outputs 🇮🇳 |
 
-> **Sorting:** By GitHub stars descending. Star badges link to each repo's stargazers page. Star counts fetched Dec 2024.
+> **Sorting:** By GitHub_Stars descending. Stars_Badges link to each repo's stargazers page. Stars_Counts fetched Dec 2024.
 
 ### Additional Strong Open-Source Options
 
