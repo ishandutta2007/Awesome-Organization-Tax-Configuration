@@ -2,174 +2,119 @@
 
 ## Top Organization & Tax Configuration Ecosystem
 
-
-
-**Curated List of SaaS Products & Open-Source GitHub Projects**  
-
-*Focused on Tax Settings, Fiscal Year Setup & Self-Hosted Accounting Foundations*  
-
-**Last updated: March 2026**
-
-
-
-This repository tracks notable **SaaS platforms** and **open-source projects** for **Organization & Tax Configuration**. These tools set up the financial and tax foundation for a business—fiscal year end, tax registration numbers, default tax rates, tax inclusive/exclusive defaults, and multi-jurisdiction tax groups—so every downstream transaction, report, and filing is calculated correctly from the start.
-
-
-
-**Examples** include Xero, QuickBooks Online, FreshBooks, Sage Accounting, Zoho Books, Wave, NetSuite, Rippling, Gusto, Okta, and their open-source equivalents (the category leaders and notable projects).
-
-
-
-**Open-source emphasis**: This category has a **genuine open-source presence at the accounting and tax-engine layer**, though the tools solve different configuration problems. **django-accounting** provides a comprehensive tax engine with TaxAuthority, TaxRate, TaxGroup, and TaxLine models supporting compound, inclusive, and effective-dated rates . **JantaHR** handles Indian statutory tax configuration (GST slabs, TDS regimes, professional tax by state) with seed defaults and a compliance calendar . The gap versus SaaS is **guided onboarding wizards**—Xero automatically assigns tax rates based on business location , QuickBooks asks for province and filing frequency during setup , and Gusto's API requires federal tax details from IRS Form CP-575 before payroll activation . Open-source gives you the data model; commercial platforms give you the wizard.
-
-
-
-Contributions welcome! Open a PR to add/update entries. Keep descriptions factual and link to official sites.
-
-
-
-## Table of Contents
-
-- [SaaS/Hosted Platforms](#saas-hosted-platforms)
-
-- [Open-Source GitHub Projects](#open-source-github-projects)
-
-- [How to Contribute](#how-to-contribute)
-
-- [Disclaimer](#disclaimer)
-
-
-
-## SaaS/Hosted Platforms
-
-
-
-- **[Xero](https://central.xero.com/)**  
-
-  **Financial Settings** control fiscal year end, tax basis, tax ID number, tax defaults, and lock dates . Xero **automatically sets fiscal year-end based on business location**; tax rates are auto-assigned based on account type . **Tax Basis** controls how transactions appear in sales tax returns—select None if not registered . **Tax Defaults** set whether sales/purchases are tax exclusive or inclusive by default . **Lock dates** prevent changes on or before a date, typically set when preparing year-end records . Only administrators can change lock dates; all changes appear in History & Notes . **Best for**: SMBs wanting guided tax setup with automatic defaults.
-
-
-
-- **[QuickBooks Online](https://quickbooks.intuit.com/)**  
-
-  **Company Settings** accessed via Gear menu > Account & Settings . **Company** section updates name, type, contact info, and **Legal Address** (used for filing taxes; company address used if blank) . **Advanced > Accounting** sets **first month of fiscal year**, **first month of income tax year**, and **default tax rate selection** (Exclusive, Inclusive, or Out of Scope) . **Sales Tax setup** asks for Province/Territory, start month of current tax period, **Filing Frequency** (Monthly, Quarterly, Half-Yearly, Yearly), and GST/HST Number . If located in a province with GST/PST/QST, provincial information is required in addition to federal . **Best for**: SMBs wanting province-specific tax setup with filing frequency configuration.
-
-
-
-- **[Sage Accounting](https://www.sage.com/)**  
-
-  Company setup wizard asks for **Business Trading Address**; Accounting **automatically calculates GST/HST/PST/QST taxes based on Province selected** . Final step asks if you charge Sales Tax—select "Collect" or "I don't collect any tax" . **Sales Tax settings** allow entering **Company Registration Number** (from CRA or Provincial Tax Authority), **Tax Return Frequency** (options determined by provincial authority—GST/HST allows Monthly, Quarterly, Annually; PST for BC allows Bi-Annually too), and marking "I will not collect tax here" per province . **Best for**: Canadian businesses wanting province-aware tax setup with registration number tracking.
-
-
-
-- **[Zoho Books](https://www.zoho.com/books/)**  
-
-  **Taxes** under Taxes & Compliance in Organization Settings . **GST Settings (India)**: select "Is your business registered for GST?", enter **15-digit GSTIN** with "Get GSTIN Details" lookup, GST registration date, Composition Scheme checkbox with percentage, SEZ/Overseas Trading checkbox, Custom Duty Tracking Account, and digital services tracking . **Locations-enabled organizations** must associate a **GSTIN with every active location**—dropdown filters locations by state code from first two digits of GSTIN . **Global edition**: add new taxes with name, rate %, and compound rate flag; create **Tax Groups** to bundle multiple taxes under one head . **Best for**: Indian businesses needing GSTIN validation and multi-location GST association, or global businesses needing compound tax groups.
-
-
-
-- **[Wave](https://www.waveapps.com/)**  
-
-  **Settings** tab configures business profile (name, logo, type, entity, contact), **Currency & Country** (base currency and home country for reporting), **Tax Settings** (enable sales tax like GST/VAT/state taxes; add multiple rates), and **Fiscal Year** start . **Best practice**: set correct tax rates early—changing later can cause reporting errors . **Best for**: freelancers and small businesses wanting simple tax setup with multi-currency support.
-
-
-
-- **[NetSuite SuiteTax](https://www.netsuite.com/)**  
-
-  **SuiteTax** is a robust indirect tax management solution for global compliance. **Implementation steps**: submit questionnaire and support case for provisioning (takes up to a week or more); activate SuiteTax in Enable Features > Tax; confirm SuiteTax Setup; assign **Tax Engine per subsidiary nexus** (leaving empty means no tax provisioning, determination, or calculation); create **Nexus records** (tax jurisdiction with its own regulations); set up **Entity Tax Registrations** for customers/vendors/partners across states and countries . **Best for**: enterprises needing multi-subsidiary, multi-nexus indirect tax configuration.
-
-
-
-- **[Gusto](https://docs.gusto.com/)**  
-
-  **Onboard a Company API**: create company via `POST partner_managed_companies` with name and EIN . **Federal tax details** require IRS Form CP-575 information: `tax_payer_type`, `taxable_as_scorp`, `filing_form` (941 or 944), `has_ein`, `ein_verified`, `legal_name`, `effective_date`, and `deposit_schedule` (Semiweekly or Monthly) . **Best for**: payroll platforms embedding Gusto onboarding with federal tax detail collection.
-
-
-
-- **[Rippling](https://www.rippling.com/)**  
-
-  Unified HR/payroll platform with organization tax configuration embedded in onboarding—EIN, tax payer type, filing form, and deposit schedule are part of the company setup flow. **Best for**: companies wanting payroll tax setup integrated with HR and IT.
-
-
-
-- **[FreshBooks](https://www.freshbooks.com/)**  
-
-  Accounting platform with tax settings for sales tax (GST/PST/HST in Canada, VAT in UK/EU), tax inclusive/exclusive defaults, and multi-currency support. **Best for**: freelancers and small service businesses wanting simple tax configuration.
-
-
-
-- **[Okta](https://www.okta.com/)**  
-
-  Identity platform—**not an accounting/tax configuration tool**. Included per user reference; Okta configures organization identity settings (SSO, MFA, user lifecycle), not tax rates or fiscal years . **Best for**: identity governance, not tax setup.
-
-
-
-## Open-Source GitHub Projects
-
-
-
-- **[django-accounting](https://pypi.org/project/django-accounting/)**  
-
-  Open-source, configurable **double-entry accounting package for Django REST Framework** . **Tax Engine** models: **TaxAuthority** (government body with jurisdiction, tax payable/receivable accounts), **TaxRate** (name, code, `rate_pct`, `tax_type` = vat/sales_tax/withholding/excise/other, `is_compound`, `is_inclusive`, `effective_from`/`effective_to`), **TaxGroup** (named bundle of TaxRates with `apply_order` for compound ordering), and **TaxLine** (computed tax amount per rate per document line, linked to journal line) . **Configuration** via `ACCOUNTING` dict in `settings.py`: `RATE_DECIMAL_PLACES` (default 4), `ENABLE_TAX` (default True) . **Best for**: Django developers building accounting/tax functionality who need a complete tax data model with compound and inclusive rate support.
-
-
-
-- **[JantaHR](https://github.com/devag7/jantahr)**  
-
-  Open-source HR and payroll for **India** (AGPL-3.0) for companies of ~10–200 people . **Tax configuration**: professional tax slabs for **11 states** (including half-yearly states), labour welfare fund for **5 states**, TDS under Income-tax Act 2025 in **both regimes** (old and new), ESI coverage, and labour-code wages under the 50% rule . **Statutory files**: EPF ECR, ESI contribution file, professional tax report, bank advice, salary register, yearly tax statement per employee, and quarterly TDS extract—with a **compliance calendar** marking each deadline filed with its challan number . **Critical caveat**: "Statutory tables are seed defaults your chartered accountant should confirm before you file; JantaHR prepares the files, and you upload and pay on the EPFO, ESIC and income-tax portals" . **Best for**: Indian SMBs wanting a complete tax configuration foundation with filing artifacts.
-
-
-
-### Additional Strong Open-Source Options
-
-
-
-- **None identified beyond django-accounting and JantaHR for tax configuration.** The search results do not surface other open-source projects with dedicated organization/tax configuration engines.
-
-
-
-**Frameworks for building custom systems**: For a **Django-based accounting/tax engine**, **django-accounting** provides TaxAuthority, TaxRate, TaxGroup, and TaxLine models with compound and inclusive rate support . For **Indian statutory tax configuration**, **JantaHR** covers professional tax by state, TDS regimes, and filing artifacts—with the explicit caveat that seed tables require CA confirmation . **No open-source project provides guided onboarding wizards** equivalent to Xero's automatic location-based tax rate assignment , QuickBooks' province/filing-frequency setup , or Gusto's federal tax detail API .
-
-
-
-## How to Contribute
-
-
-
-1. Fork the repo.
-
-2. Add/edit entries in `README.md` (follow existing format).
-
-3. Include: name, link, 1–2 sentence description, and whether it's SaaS or open-source.
-
-4. Submit PR with a short explanation.
-
-
-
-Star the repo if you find it useful!
-
-
-
-## Disclaimer
-
-
-
-- This is a **community-curated** list — not exhaustive and not an endorsement.
-
-- **Tax configuration is jurisdiction-specific and high-stakes**: Xero auto-assigns rates based on location ; QuickBooks asks for province and filing frequency ; Sage calculates GST/HST/PST/QST based on Province ; Zoho validates GSTIN against state codes . **JantaHR explicitly states its statutory tables are seed defaults that a chartered accountant must confirm** . Verify all tax configuration against your jurisdiction's current rules before filing.
-
-- **Okta is not a tax configuration tool**: It is an identity platform for SSO, MFA, and user lifecycle—included per user reference only . Do not confuse identity organization settings with financial/tax organization settings.
-
-- **django-accounting is a developer library, not a turnkey platform**: It provides the tax data model (TaxAuthority, TaxRate, TaxGroup, TaxLine) but not a UI, onboarding wizard, or jurisdiction-specific rate tables . You build the operational layer.
-
-- **Gusto's API requires federal tax details from IRS Form CP-575**: `tax_payer_type`, `filing_form` (941 or 944), `legal_name`, and `deposit_schedule` must be provided before payroll activation . Misconfigured federal details can cause filing errors.
-
-
+![Banner](assets/banner.svg)
+
+<div align="center">
+
+<a href="https://github.com/ishandutta2007/Awesome-Awesome-Awesome"><img src="https://img.shields.io/badge/Awesome-%E2%9C%94-blueviolet?style=flat-square&logo=github" alt="Awesome"/></a>
+<a href="https://discord.gg/jc4xtF58Ve"><img src="https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord" /></a>
+<img src="https://img.shields.io/github/stars/ishandutta2007/Awesome-Organization-Tax-Configuration?style=flat-square&color=gold" alt="Stars" />
+<img src="https://img.shields.io/github/forks/ishandutta2007/Awesome-Organization-Tax-Configuration?style=flat-square&color=blue" alt="Forks" />
+<img src="https://img.shields.io/github/issues/ishandutta2007/Awesome-Organization-Tax-Configuration?style=flat-square&color=green" alt="Issues" />
+<img src="https://img.shields.io/github/last-commit/ishandutta2007/Awesome-Organization-Tax-Configuration?style=flat-square&color=orange" alt="Last Commit" />
+<img src="https://img.shields.io/github/license/ishandutta2007/Awesome-Organization-Tax-Configuration?style=flat-square&color=red" alt="License" />
+<a href="https://github.com/ishandutta2007"><img alt="GitHub followers" src="https://img.shields.io/github/followers/ishandutta2007?label=Follow&style=flat-square" /></a>
+
+</div>
 
 ---
 
+## Sector Overview & Market Dynamics
 
+The **global accounting software market** is estimated at **~$20-25B** (2024) and growing at ~8-10% CAGR. The sector is **moderately concentrated** at the top (Intuit, Sage, Xero, Oracle NetSuite hold significant share in SMB/mid-market/enterprise respectively) but has a **long tail of specialized/niche players** (industry-specific, regional tax compliance, vertical SaaS). Open-source alternatives exist primarily as **developer libraries/frameworks** rather than turnkey platforms — the "guided onboarding wizard" gap remains the key differentiator between commercial and OSS offerings.
 
-**Made for finance administrators, accounting platform developers, and organizations evaluating tax configuration infrastructure.**  
+---
 
-Let's be honest about the gap between open-source tax data models and commercial onboarding wizards.
+## SaaS/Hosted Platforms
+
+| Company | Product | Starting Price (USD/mo) | Free Tier / Trial | Company Size (Revenue/Valuation) | Best For |
+|---------|---------|------------------------|-------------------|----------------------------------|----------|
+| **Intuit** | [QuickBooks Online](https://quickbooks.intuit.com/) | **$30/mo** (Simple Start) | 30-day free trial; no forever-free plan | **~$14.4B revenue** (FY2024) | SMBs wanting province-specific tax setup with filing frequency configuration 🇨🇦🇺🇸 |
+| **Oracle** | [NetSuite SuiteTax](https://www.netsuite.com/) | **~$999/mo** (base license) + per-user | No free tier; demo/trial via sales only | **~$53B revenue** (Oracle FY2024) | Enterprises needing multi-subsidiary, multi-nexus indirect tax configuration 🏢 |
+| **Sage** | [Sage Accounting](https://www.sage.com/) | **$25/mo** (Start) | 30-day free trial; no forever-free plan | **~$2.3B revenue** (FY2024) | Canadian businesses wanting province-aware tax setup with registration number tracking 🇨🇦 |
+| **Xero** | [Xero](https://central.xero.com/) | **$15/mo** (Early) | 30-day free trial; no forever-free plan | **~$1.1B revenue** (FY2024) | SMBs wanting guided tax setup with automatic defaults 🌏 |
+| **Zoho** | [Zoho Books](https://www.zoho.com/books/) | **$0/mo** (Free plan ≤$50K AR) | **Forever free** ≤$50K annual revenue, 1 user, 1 accountant | **~$1B+ revenue** (Zoho Corp, private) | Indian businesses needing GSTIN validation & multi-location GST 🇮🇳 |
+| **Gusto** | [Gusto](https://docs.gusto.com/) | **$40/mo** + $6/person/mo | 30-day free trial (partner); no forever-free | **~$1B+ revenue** (est., private, $9.6B valuation 2021) | Payroll platforms embedding Gusto onboarding with federal tax detail collection 💼 |
+| **Rippling** | [Rippling](https://www.rippling.com/) | **$8/user/mo** (core) | No free tier; demo only | **~$500M+ ARR** (est., private, $13.5B valuation 2024) | Companies wanting payroll tax setup integrated with HR & IT 🤝 |
+| **FreshBooks** | [FreshBooks](https://www.freshbooks.com/) | **$17/mo** (Lite) | 30-day free trial; no forever-free plan | **~$200M+ revenue** (est., private) | Freelancers & small service businesses wanting simple tax config 🧾 |
+| **Wave** | [Wave](https://www.waveapps.com/) | **$0/mo** (Free) | **Forever free** (accounting & invoicing; payroll paid) | **Acquired by H&R Block** (2019, ~$400M) | Freelancers/small businesses wanting simple tax setup with multi-currency 💰 |
+| **Okta** | [Okta](https://www.okta.com/) | **$2/user/mo** (SSO) | 30-day free trial; no forever-free plan | **~$2.3B revenue** (FY2024) | Identity governance (SSO, MFA, lifecycle) — **not a tax tool** 🔐 |
+
+> **Sorting:** By company size (revenue/valuation) descending. Pricing reflects **starting tier** for core accounting/tax features as of 2024. "Free Tier" specifies forever-free limits or trial duration.
+
+---
+
+## Open-Source GitHub Projects
+
+| Project | ⭐ Stars | Description | License | Best For |
+|---------|--------:|-------------|---------|----------|
+| [beancount/beancount](https://github.com/beancount/beancount) | [![Stars](https://img.shields.io/github/stars/beancount/beancount?style=social)](https://github.com/beancount/beancount/stargazers) | **6,318** ⭐ — Double-entry accounting from text files; plain-text ledger, powerful querying, web UI (fava), multi-currency, tax lot tracking | GPL-3.0 | Power users wanting plain-text, version-controlled accounting with full tax-lot support 📊 |
+| [rotki/rotki](https://github.com/rotki/rotki) | [![Stars](https://img.shields.io/github/stars/rotki/rotki?style=social)](https://github.com/rotki/rotki/stargazers) | **4,112** ⭐ — Portfolio tracking, analytics, accounting & management; privacy-first, local-first, crypto + traditional assets, tax reporting | AGPL-3.0 | Crypto + trad-fi portfolio managers needing unified accounting & tax reports 🔐 |
+| [arrobalytics/django-ledger](https://github.com/arrobalytics/django-ledger) | [![Stars](https://img.shields.io/github/stars/arrobalytics/django-ledger?style=social)](https://github.com/arrobalytics/django-ledger/stargazers) | **1,402** ⭐ — Double-entry accounting system & financial analysis engine for Django; chart of accounts, journals, financial statements, tax support | BSD-3-Clause | Django devs building custom accounting/tax apps with a full ledger engine ⚙️ |
+| [OCA/account-financial-tools](https://github.com/OCA/account-financial-tools) | [![Stars](https://img.shields.io/github/stars/OCA/account-financial-tools?style=social)](https://github.com/OCA/account-financial-tools/stargazers) | **447** ⭐ — Odoo Community Association financial tools: chart of accounts, taxes, fiscal positions, reporting, localization packs | LGPL-3.0 | Odoo implementers needing modular financial/tax tooling & localization 🌍 |
+| [adamcharnock/django-hordak](https://github.com/adamcharnock/django-hordak) | [![Stars](https://img.shields.io/github/stars/adamcharnock/django-hordak?style=social)](https://github.com/adamcharnock/django-hordak/stargazers) | **273** ⭐ — Double-entry bookkeeping for Django; accounts, transactions, legs, balances; minimal, extensible core | BSD-3-Clause | Django projects needing a clean, minimal ledger foundation to build tax logic on 🏗️ |
+| [ekmungai/python-accounting](https://github.com/ekmungai/python-accounting) | [![Stars](https://img.shields.io/github/stars/ekmungai/python-accounting?style=social)](https://github.com/ekmungai/python-accounting/stargazers) | **221** ⭐ — Python double-entry accounting with IFRS-compliant reporting focus; pure Python, no framework deps | MIT | Python apps needing framework-agnostic accounting core with reporting 🐍 |
+| [dulacp/django-accounting](https://github.com/dulacp/django-accounting) | [![Stars](https://img.shields.io/github/stars/dulacp/django-accounting?style=social)](https://github.com/dulacp/django-accounting/stargazers) | **220** ⭐ — Configurable double-entry accounting for Django REST Framework; TaxAuthority, TaxRate, TaxGroup, TaxLine models with compound/inclusive rates | MIT | Django/DRF developers needing a complete tax data model (TaxAuthority, TaxRate, TaxGroup, TaxLine) 🧩 |
+| [PolicyEngine/policyengine-us](https://github.com/PolicyEngine/policyengine-us) | [![Stars](https://img.shields.io/github/stars/PolicyEngine/policyengine-us?style=social)](https://github.com/PolicyEngine/policyengine-us/stargazers) | **187** ⭐ — US tax-benefit system rules engine & microsimulation; federal + state tax, transfers, parametric reforms | MIT | Researchers/policy analysts simulating US tax/benefit impacts 📐 |
+| [devag7/jantahr](https://github.com/devag7/jantahr) | [![Stars](https://img.shields.io/github/stars/devag7/jantahr?style=social)](https://github.com/devag7/jantahr/stargazers) | **1** ⭐ — HR & payroll for India (AGPL-3.0); professional tax slabs (11 states), TDS (old/new regimes), ESI, compliance calendar, filing artifacts | AGPL-3.0 | Indian SMBs (~10–200) wanting statutory tax config with filing-ready outputs 🇮🇳 |
+
+> **Sorting:** By GitHub stars descending. Star badges link to each repo's stargazers page. Star counts fetched Dec 2024.
+
+### Additional Strong Open-Source Options
+
+- **BittyTax** ([BittyTax/BittyTax](https://github.com/BittyTax/BittyTax), 509 ⭐) — Crypto-currency tax calculator supporting all popular wallets/exchanges, migration from other platforms
+- **OpenFisca France** ([openfisca/openfisca-france](https://github.com/openfisca/openfisca-france), 324 ⭐) — French tax & benefit system simulation engine
+- **PSLmodels/Tax-Calculator** ([PSLmodels/Tax-Calculator](https://github.com/PSLmodels/Tax-Calculator), 329 ⭐) — USA Federal Individual Income & Payroll Tax Microsimulation Model
+- **itr-wala** ([karanb192/itr-wala](https://github.com/karanb192/itr-wala), 897 ⭐) — File Indian ITR from terminal; deterministic tax engine, both regimes, AY 2026-27
+- **Tax-Calculator (UK)** ([cgt-calc/capital-gains-calculator](https://github.com/cgt-calc/capital-gains-calculator), 335 ⭐) — UK capital gains tax from broker exports for HMRC Self Assessment
+
+---
+
+## How to Contribute
+
+1. **Fork** the repo.
+2. Add/edit entries in `README.md` (follow existing table format).
+3. Include: name, link, 1–2 sentence description, SaaS or open-source, pricing, free tier, company size/stars.
+4. Submit PR with a short explanation.
+
+⭐ **Star the repo if you find it useful!**
+
+---
+
+## Disclaimer
+
+- This is a **community-curated** list — not exhaustive and not an endorsement.
+- **Tax configuration is jurisdiction-specific and high-stakes**: Xero auto-assigns rates based on location; QuickBooks asks for province & filing frequency; Sage calculates GST/HST/PST/QST by Province; Zoho validates GSTIN against state codes. **JantaHR explicitly states its statutory tables are seed defaults that a chartered accountant must confirm**. Verify all tax configuration against your jurisdiction's current rules before filing.
+- **Okta is not a tax configuration tool**: It is an identity platform for SSO, MFA, and user lifecycle — included per user reference only. Do not confuse identity organization settings with financial/tax organization settings.
+- **Open-source libraries are developer tools, not turnkey platforms**: They provide tax data models (TaxAuthority, TaxRate, TaxGroup, TaxLine) but not UI, onboarding wizards, or jurisdiction-specific rate tables. You build the operational layer.
+- **Gusto's API requires federal tax details from IRS Form CP-575**: `tax_payer_type`, `filing_form` (941 or 944), `legal_name`, and `deposit_schedule` must be provided before payroll activation. Misconfigured federal details can cause filing errors.
+
+---
+
+## Star History
+
+[![Star History Chart](https://star-history.dera.page/svg?repos=ishandutta2007/Awesome-Organization-Tax-Configuration&type=date&legend=top-left)](https://star-history.dera.page/#ishandutta2007/Awesome-Organization-Tax-Configuration&type=date&legend=top-left)
+[![Star History Chart](https://www.star-history.com/svg?repos=ishandutta2007/Awesome-Organization-Tax-Configuration&type=date&legend=top-left)](https://www.star-history.com/#ishandutta2007/Awesome-Organization-Tax-Configuration&type=date&legend=top-left)
+
+---
+
+## Support
+
+If you find this curated list helpful, please consider:
+
+- ⭐ **Starring** the repository
+- 🍴 **Forking** to create your own curated version
+- 📢 **Sharing** with colleagues and communities
+- ☕ **Buying a coffee** via [GitHub Sponsors](https://github.com/sponsors/ishandutta2007)
+
+Thank you for your support! 🙏
+
+---
+
+<div align="center">
+
+**Made for finance administrators, accounting platform developers, and organizations evaluating tax configuration infrastructure.**
+
+*Let's be honest about the gap between open-source tax data models and commercial onboarding wizards.*
+
+</div>
